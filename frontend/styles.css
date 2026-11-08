@@ -2822,9 +2822,13 @@ select.form-input {
     margin-top: 10px;
 }
 
-/* Hero Section (Balanced spacing below sticky header) */
+/* Hero Section (Balanced proportional height & spacing) */
 .ci-hero-section {
-    padding: 48px 0 70px;
+    min-height: clamp(620px, 76vh, 690px);
+    padding: clamp(24px, 3vh, 34px) 0 clamp(24px, 3vh, 36px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     position: relative;
     z-index: 2;
     box-sizing: border-box;
@@ -2833,7 +2837,7 @@ select.form-input {
 .ci-hero-grid {
     display: grid;
     grid-template-columns: 1.05fr 1.15fr;
-    gap: 40px;
+    gap: clamp(32px, 3.5vw, 48px);
     align-items: center;
     box-sizing: border-box;
     max-width: 100%;
@@ -2843,16 +2847,16 @@ select.form-input {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 5px 12px;
     border-radius: 9999px;
     background: rgba(18, 59, 47, 0.06);
     border: 1px solid var(--ci-beige);
     color: var(--ci-forest);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 
 .ci-badge-icon {
@@ -2860,39 +2864,39 @@ select.form-input {
 }
 
 .ci-hero-title {
-    font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+    font-size: clamp(2.2rem, 3.5vw, 3.05rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.16;
     color: var(--ci-charcoal);
     letter-spacing: -0.03em;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
 }
 
 .ci-hero-subtitle {
-    font-size: 1.063rem;
-    line-height: 1.65;
+    font-size: clamp(0.938rem, 1.1vw, 1.025rem);
+    line-height: 1.62;
     color: var(--ci-charcoal-muted);
-    max-width: 530px;
-    margin: 0 0 32px;
+    max-width: 500px;
+    margin: 0 0 22px;
 }
 
 .ci-hero-actions {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 34px;
+    margin-bottom: 22px;
 }
 
 .ci-btn-hero {
-    padding: 14px 28px !important;
-    font-size: 0.938rem !important;
+    padding: 12px 24px !important;
+    font-size: 0.9rem !important;
 }
 
 .ci-hero-highlights {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    font-size: 0.813rem;
+    gap: 12px;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--ci-charcoal-muted);
 }
@@ -2914,7 +2918,7 @@ select.form-input {
     color: var(--ci-beige);
 }
 
-/* Product Showcase UI Container (Matching Attached Design Reference) */
+/* Product Showcase UI Container (Balanced height ~405px) */
 .ci-hero-col-right {
     position: relative;
 }
@@ -2922,7 +2926,8 @@ select.form-input {
 .ci-showcase-container {
     position: relative;
     width: 100%;
-    min-height: 460px;
+    height: 405px;
+    min-height: 405px;
     perspective: 1000px;
 }
 
@@ -2941,31 +2946,31 @@ select.form-input {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(221, 212, 194, 0.85);
-    box-shadow: 0 16px 36px -8px rgba(18, 59, 47, 0.10);
-    border-radius: 20px;
+    box-shadow: 0 14px 32px -8px rgba(18, 59, 47, 0.10);
+    border-radius: 18px;
     transition: transform 250ms ease, box-shadow 250ms ease;
 }
 
 .ci-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 44px -8px rgba(18, 59, 47, 0.14);
+    box-shadow: 0 18px 40px -8px rgba(18, 59, 47, 0.14);
 }
 
 /* Node 1: Floating Resume.pdf Badge */
 .ci-float-badge.ci-node-resume {
     position: absolute;
-    top: 6px;
-    left: 18%;
+    top: 2px;
+    left: 14%;
     z-index: 6;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.95);
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     border: 1px solid var(--ci-beige);
     border-radius: 9999px;
-    padding: 8px 16px;
-    box-shadow: 0 10px 24px -6px rgba(18, 59, 47, 0.10);
+    padding: 6px 14px;
+    box-shadow: 0 8px 20px -5px rgba(18, 59, 47, 0.10);
     animation: ciFloatSubtle1 5s ease-in-out infinite;
 }
 
@@ -3004,21 +3009,21 @@ select.form-input {
 .ci-card-match-overview {
     position: relative;
     z-index: 3;
-    max-width: 400px;
-    margin: 46px auto 0;
-    padding: 24px 26px;
+    max-width: 375px;
+    margin: 28px auto 0;
+    padding: 18px 22px;
 }
 
 .ci-card-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 14px;
+    padding-bottom: 10px;
     border-bottom: 1px solid rgba(221, 212, 194, 0.6);
 }
 
 .ci-card-title {
-    font-size: 1.125rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--ci-charcoal);
     margin: 0;
@@ -3045,10 +3050,10 @@ select.form-input {
 
 .ci-match-overview-grid {
     display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 24px;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
     align-items: center;
-    margin-top: 18px;
+    margin-top: 14px;
 }
 
 .ci-ring-box {
@@ -3058,8 +3063,8 @@ select.form-input {
 
 .ci-ring-relative {
     position: relative;
-    width: 100px;
-    height: 100px;
+    width: 88px;
+    height: 88px;
 }
 
 .ci-svg-ring {
@@ -3079,7 +3084,7 @@ select.form-input {
 }
 
 .ci-ring-score {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: var(--ci-forest);
     line-height: 1;
@@ -3097,25 +3102,25 @@ select.form-input {
 .ci-match-checklist {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
 }
 
 .ci-check-row {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 0.813rem;
+    gap: 8px;
+    font-size: 0.785rem;
     font-weight: 600;
     color: var(--ci-charcoal);
 }
 
 .ci-check-circle {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: var(--ci-sage-soft);
     color: var(--ci-forest);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -3126,28 +3131,28 @@ select.form-input {
 /* Node 3: Top-Right Recommended Jobs Card */
 .ci-card-recommended {
     position: absolute;
-    top: 50px;
-    right: -10px;
+    top: 24px;
+    right: -6px;
     z-index: 4;
-    width: 255px;
-    padding: 14px 16px;
-    border-radius: 16px;
+    width: 236px;
+    padding: 12px 14px;
+    border-radius: 14px;
     animation: ciFloatSubtle2 6s ease-in-out infinite;
 }
 
 .ci-card-mini-head {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .ci-mini-title-wrap {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     color: var(--ci-forest);
 }
 
 .ci-mini-title-wrap h4 {
-    font-size: 0.813rem;
+    font-size: 0.785rem;
     font-weight: 700;
     color: var(--ci-charcoal);
     margin: 0;
@@ -3156,17 +3161,17 @@ select.form-input {
 .ci-mini-job-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .ci-mini-job-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 10px;
-    background: rgba(245, 242, 233, 0.5);
+    padding: 6px 9px;
+    background: rgba(245, 242, 233, 0.55);
     border: 1px solid rgba(221, 212, 194, 0.7);
-    border-radius: 10px;
+    border-radius: 9px;
 }
 
 .ci-mini-job-text {
@@ -3175,54 +3180,54 @@ select.form-input {
 }
 
 .ci-mini-role {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--ci-charcoal);
     line-height: 1.2;
 }
 
 .ci-mini-company {
-    font-size: 0.625rem;
+    font-size: 0.6rem;
     color: var(--ci-charcoal-muted);
 }
 
 .ci-match-pill {
-    font-size: 0.688rem;
+    font-size: 0.65rem;
     font-weight: 700;
     background: var(--ci-sage-soft);
     color: var(--ci-forest);
-    padding: 3px 7px;
+    padding: 2px 6px;
     border-radius: 9999px;
 }
 
 /* Node 4: Bottom-Left Skill Gap Analysis Card */
 .ci-card-skill-gap {
     position: absolute;
-    bottom: 0px;
+    bottom: 12px;
     left: 2%;
     z-index: 5;
-    width: 290px;
-    padding: 16px 18px;
-    border-radius: 16px;
+    width: 270px;
+    padding: 14px 16px;
+    border-radius: 14px;
     animation: ciFloatSubtle3 5.5s ease-in-out infinite;
 }
 
 .ci-gap-content {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .ci-gap-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
 .ci-gap-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--ci-charcoal);
 }
@@ -3234,7 +3239,7 @@ select.form-input {
 
 .ci-gap-track {
     width: 100%;
-    height: 7px;
+    height: 6px;
     background: #EBE6DC;
     border-radius: 9999px;
     overflow: hidden;
@@ -3253,8 +3258,8 @@ select.form-input {
 /* Node 5: Ambient Modern Bookstack */
 .ci-ambient-books {
     position: absolute;
-    bottom: -15px;
-    right: 5px;
+    bottom: 10px;
+    right: 8px;
     z-index: 2;
     display: flex;
     flex-direction: column;
@@ -3264,22 +3269,22 @@ select.form-input {
 
 .ci-spine {
     border-radius: 3px;
-    padding: 3px 12px;
-    font-size: 0.563rem;
+    padding: 3px 10px;
+    font-size: 0.54rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
 }
 
-.ci-spine-1 { background: #244136; color: #FAF8F4; width: 130px; text-align: center; }
-.ci-spine-2 { background: #E7DFC9; color: #202923; width: 145px; text-align: center; }
-.ci-spine-3 { background: #577364; color: #FAF8F4; width: 155px; text-align: center; }
-.ci-spine-4 { background: #F3EFE7; color: #202923; width: 165px; text-align: center; }
+.ci-spine-1 { background: #244136; color: #FAF8F4; width: 115px; text-align: center; }
+.ci-spine-2 { background: #E7DFC9; color: #202923; width: 128px; text-align: center; }
+.ci-spine-3 { background: #577364; color: #FAF8F4; width: 138px; text-align: center; }
+.ci-spine-4 { background: #F3EFE7; color: #202923; width: 146px; text-align: center; }
 
-/* Section Generic Layouts */
+/* Section Generic Layouts (Consistent proportional vertical rhythm) */
 .ci-section {
-    padding: 85px 0;
+    padding: clamp(80px, 8.5vh, 100px) 0;
     position: relative;
     z-index: 2;
 }
@@ -3301,70 +3306,14 @@ select.form-input {
     border-bottom: 1px solid rgba(221, 212, 194, 0.2);
 }
 
-/* Upload Section */
-.ci-upload-section {
-    padding: 40px 0 70px;
-    position: relative;
-    z-index: 2;
+/* Analysis Wrap */
+.ci-analysis-wrap.hidden {
+    display: none !important;
 }
 
-.ci-upload-container {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-.ci-upload-zone {
-    border: 2px dashed rgba(169, 189, 169, 0.7);
-    border-radius: 20px;
-    background: #FFFFFF;
-    padding: 48px 24px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 250ms ease;
-    box-shadow: 0 4px 16px rgba(18, 59, 47, 0.04);
-    position: relative;
-}
-
-.ci-upload-zone:hover,
-.ci-upload-zone.drag-over {
-    border-color: var(--ci-forest);
-    background: #FDFEFC;
-    box-shadow: 0 8px 24px rgba(18, 59, 47, 0.08);
-}
-
-.ci-upload-zone input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-}
-
-.ci-upload-icon-wrap {
-    color: var(--ci-forest);
-    margin-bottom: 14px;
-}
-
-.ci-upload-heading {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--ci-charcoal);
-    margin: 0 0 8px;
-}
-
-.ci-upload-note {
-    font-size: 0.813rem;
-    color: var(--ci-charcoal-muted);
-    margin: 0;
-}
-
-.ci-upload-status {
-    margin-top: 20px;
-}
-
-.ci-analysis-preview {
-    margin-top: 32px;
+.ci-analysis-wrap:not(.hidden) {
+    max-width: 800px;
+    margin: 24px auto 0;
 }
 
 .ci-analysis-preview .analysis-card {
@@ -3375,84 +3324,95 @@ select.form-input {
     box-shadow: 0 12px 32px rgba(18, 59, 47, 0.08);
 }
 
-/* How It Works Steps Grid */
+/* How It Works Steps Grid (Balanced, uniform height cards with ample breathing room) */
 .ci-steps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+    align-items: stretch;
 }
 
 .ci-step-card {
     background: #FFFFFF;
     border: 1px solid var(--ci-sage-border);
     border-radius: 18px;
-    padding: 28px 22px;
-    box-shadow: 0 8px 20px rgba(18, 59, 47, 0.04);
+    padding: 32px 24px;
+    box-shadow: 0 8px 24px rgba(18, 59, 47, 0.04);
     transition: transform 250ms ease, box-shadow 250ms ease;
     display: flex;
     flex-direction: column;
+    height: 100%;
+    min-height: 290px;
+    box-sizing: border-box;
 }
 
 .ci-step-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(18, 59, 47, 0.08);
+    box-shadow: 0 16px 32px rgba(18, 59, 47, 0.08);
 }
 
 .ci-step-num {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 800;
     color: var(--ci-forest);
     font-family: var(--ci-font-serif);
     font-style: italic;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+    line-height: 1;
 }
 
 .ci-step-title {
-    font-size: 1.125rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--ci-charcoal);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
 }
 
 .ci-step-desc {
-    font-size: 0.875rem;
+    font-size: 0.885rem;
     color: var(--ci-charcoal-muted);
-    line-height: 1.6;
-    margin: 0 0 18px;
+    line-height: 1.65;
+    margin: 0 0 22px;
     flex-grow: 1;
 }
 
 .ci-step-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
+    margin-top: auto;
 }
 
 .ci-step-tags span {
-    font-size: 0.688rem;
+    font-size: 0.7rem;
     font-weight: 600;
     color: var(--ci-forest);
     background: var(--ci-sage-soft);
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 9999px;
+    border: 1px solid rgba(169, 189, 169, 0.35);
 }
 
-/* About Section */
+/* About Section (Uniform height cards & refined breathing room) */
 .ci-about-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
+    align-items: stretch;
 }
 
 .ci-about-card {
     background: #FFFFFF;
     border: 1px solid var(--ci-beige);
     border-radius: 20px;
-    padding: 32px;
+    padding: 36px 30px;
     box-shadow: 0 8px 24px rgba(18, 59, 47, 0.04);
     transition: transform 250ms ease, box-shadow 250ms ease;
     display: flex;
     flex-direction: column;
+    height: 100%;
+    min-height: 270px;
+    box-sizing: border-box;
 }
 
 .ci-about-card:hover {
@@ -3469,44 +3429,50 @@ select.form-input {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
+    flex-shrink: 0;
 }
 
 .ci-about-title {
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 700;
     color: var(--ci-charcoal);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
 }
 
 .ci-about-desc {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--ci-charcoal-muted);
-    line-height: 1.65;
+    line-height: 1.68;
     margin: 0;
 }
 
-/* Contact Section */
+/* Contact Section (Consistent vertical proportions) */
 .ci-contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.35fr;
     gap: 36px;
-    align-items: flex-start;
+    align-items: stretch;
 }
 
 .ci-contact-info-card {
     background: #FFFFFF;
     border: 1px solid var(--ci-sage-border);
     border-radius: 20px;
-    padding: 32px;
+    padding: 36px 32px;
     box-shadow: 0 8px 24px rgba(18, 59, 47, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .ci-contact-detail {
     display: flex;
     gap: 16px;
     align-items: flex-start;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .ci-contact-detail:last-child {
@@ -3526,7 +3492,7 @@ select.form-input {
 }
 
 .ci-contact-text h4 {
-    font-size: 0.938rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ci-charcoal);
     margin: 0 0 4px;
@@ -3534,7 +3500,7 @@ select.form-input {
 
 .ci-contact-text p,
 .ci-contact-text a {
-    font-size: 0.875rem;
+    font-size: 0.885rem;
     color: var(--ci-charcoal-muted);
     margin: 0;
     text-decoration: none;
@@ -3549,8 +3515,9 @@ select.form-input {
     background: #FFFFFF;
     border: 1px solid var(--ci-beige);
     border-radius: 20px;
-    padding: 36px;
+    padding: 36px 34px;
     box-shadow: 0 12px 32px rgba(18, 59, 47, 0.06);
+    box-sizing: border-box;
 }
 
 .ci-form-row {
@@ -3568,7 +3535,7 @@ select.form-input {
 }
 
 .ci-form-group label {
-    font-size: 0.813rem;
+    font-size: 0.825rem;
     font-weight: 600;
     color: var(--ci-charcoal);
 }
@@ -3583,9 +3550,10 @@ select.form-input {
     background: #FAF8F4;
     color: var(--ci-charcoal);
     font-family: inherit;
-    font-size: 0.875rem;
+    font-size: 0.885rem;
     transition: all 200ms ease;
     outline: none;
+    box-sizing: border-box;
 }
 
 .ci-form-input:focus,
@@ -3601,34 +3569,37 @@ select.form-input {
     resize: vertical;
 }
 
-/* Final CTA Section */
+/* Final CTA Section (Proportional padding & centered elegance) */
 .ci-final-cta-section {
-    padding: 70px 0 90px;
+    padding: clamp(70px, 8vh, 95px) 0 clamp(80px, 9vh, 105px);
+    position: relative;
+    z-index: 2;
 }
 
 .ci-cta-banner {
     background: var(--ci-forest);
     border-radius: 28px;
-    padding: 64px 32px;
+    padding: clamp(52px, 6vw, 70px) clamp(28px, 4vw, 56px);
     box-shadow: 0 24px 50px -10px rgba(18, 59, 47, 0.25);
     border: 1px solid rgba(221, 212, 194, 0.2);
+    box-sizing: border-box;
 }
 
 .ci-cta-title {
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.22;
     color: #FAF8F4;
     letter-spacing: -0.02em;
     margin: 0 0 16px;
 }
 
 .ci-cta-subtitle {
-    font-size: 1.125rem;
-    color: rgba(250, 248, 244, 0.8);
-    max-width: 600px;
-    margin: 0 auto 36px;
-    line-height: 1.6;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    color: rgba(250, 248, 244, 0.82);
+    max-width: 620px;
+    margin: 0 auto 34px;
+    line-height: 1.62;
 }
 
 .ci-cta-actions {
@@ -3636,7 +3607,7 @@ select.form-input {
     justify-content: center;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .ci-btn-ivory {
@@ -3685,7 +3656,7 @@ select.form-input {
 }
 
 .ci-cta-guarantee {
-    font-size: 0.813rem;
+    font-size: 0.825rem;
     color: rgba(250, 248, 244, 0.65);
     margin: 0;
 }
@@ -3694,14 +3665,16 @@ select.form-input {
 .ci-landing-footer {
     background-color: var(--ci-charcoal);
     color: rgba(250, 248, 244, 0.7);
-    padding: 70px 0 0;
+    padding: clamp(60px, 7vh, 80px) 0 0;
+    position: relative;
+    z-index: 2;
 }
 
 .ci-footer-inner {
     display: grid;
     grid-template-columns: 1.2fr 2fr;
     gap: 48px;
-    padding-bottom: 50px;
+    padding-bottom: 48px;
 }
 
 .ci-footer-brand {
@@ -3755,7 +3728,7 @@ select.form-input {
 
 .ci-footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 24px 0;
+    padding: 22px 0;
     font-size: 0.75rem;
 }
 
@@ -3772,12 +3745,12 @@ select.form-input {
 /* Keyframe Animations */
 @keyframes ciFloatSubtle1 {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-5px); }
 }
 
 @keyframes ciFloatSubtle2 {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    50% { transform: translateY(-6px); }
 }
 
 @keyframes ciFloatSubtle3 {
@@ -3791,30 +3764,54 @@ select.form-input {
 
 /* Responsive Media Queries */
 @media (max-width: 1024px) {
+    .ci-hero-section {
+        min-height: auto;
+        padding: 48px 0 56px;
+    }
+
     .ci-hero-grid {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 44px;
+        text-align: center;
+    }
+
+    .ci-hero-actions {
+        justify-content: center;
+    }
+
+    .ci-hero-highlights {
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
     .ci-hero-col-right {
-        max-width: 500px;
+        max-width: 480px;
         margin: 0 auto;
+        width: 100%;
+    }
+
+    .ci-section {
+        padding: 64px 0;
     }
 
     .ci-steps-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
     }
 
     .ci-contact-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
     }
 
     .ci-about-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
     }
 
     .ci-footer-inner {
         grid-template-columns: 1fr;
+        gap: 36px;
     }
 }
 
@@ -3828,15 +3825,25 @@ select.form-input {
     }
 
     .ci-hero-section {
-        padding: 32px 0 40px;
+        padding: 36px 0 44px;
     }
 
     .ci-hero-title {
-        font-size: 2.2rem;
+        font-size: 2.15rem;
+    }
+
+    .ci-section {
+        padding: 52px 0;
+    }
+
+    .ci-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .ci-about-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .ci-card-recommended {
@@ -3844,7 +3851,7 @@ select.form-input {
         top: auto;
         right: auto;
         width: 100%;
-        margin-top: 16px;
+        margin-top: 14px;
     }
 
     .ci-card-skill-gap {
@@ -3852,7 +3859,7 @@ select.form-input {
         bottom: auto;
         left: auto;
         width: 100%;
-        margin-top: 16px;
+        margin-top: 14px;
     }
 
     .ci-ambient-books {
@@ -3863,12 +3870,44 @@ select.form-input {
         display: none;
     }
 
-    .ci-steps-grid {
+    .ci-showcase-container {
+        height: auto;
+        min-height: auto;
+    }
+
+    .ci-card-match-overview {
+        margin: 20px auto 0;
+        max-width: 100%;
+    }
+
+    .ci-float-badge.ci-node-resume {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 12px;
+    }
+
+    .ci-contact-form-card {
+        padding: 24px 20px;
+    }
+
+    .ci-contact-info-card {
+        padding: 24px 20px;
+    }
+
+    .ci-form-row {
         grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ci-cta-banner {
+        padding: 40px 20px;
+        border-radius: 20px;
     }
 
     .ci-footer-links-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 20px;
     }
 }
 
@@ -3883,7 +3922,7 @@ select.form-input {
 
     .ci-hero-highlights {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 8px;
     }
 
@@ -3891,26 +3930,9 @@ select.form-input {
         display: none;
     }
 
-    .ci-form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .ci-contact-form-card {
-        padding: 24px 18px;
-    }
-
     .ci-footer-links-grid {
         grid-template-columns: 1fr;
-    }
-
-    .ci-cta-banner {
-        padding: 40px 20px;
-    }
-
-    .ci-match-overview-grid {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
+        gap: 24px;
     }
 }
 

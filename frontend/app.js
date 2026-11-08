@@ -576,25 +576,62 @@ async function handleAuth(e) {
     try {
         if (!isLoginMode) {
             const registration = await apiCall('/users/register', 'POST', { email, password, role });
-            if (registration.verified === true) {
-                showToast('Account created! You can now sign in.');
-                switchAuthTab('login');
-                document.getElementById('auth-email').value = email;
-                errorDiv.className = 'form-success';
-                errorDiv.textContent = registration.detail || 'Account created successfully! Please sign in below.';
-            } else {
+
+            // If email verification is enabled and user is not verified, navigate to OTP
+            if (registration.verified === false && registration.verification_email_sent === true) {
                 sessionStorage.setItem('otpEmail', email);
-                if (registration.verification_email_sent === false) {
-                    sessionStorage.setItem('otpNotice', registration.detail || 'Account created, but the verification email could not be sent.');
-                    sessionStorage.removeItem('otpCooldownUntil');
-                } else {
-                    sessionStorage.removeItem('otpNotice');
-                    const wait = Number(registration.retry_after_seconds) || 60;
-                    sessionStorage.setItem('otpCooldownUntil', String(Date.now() + wait * 1000));
-                    showToast('Account created. Check your email for the verification code.');
-                }
+                sessionStorage.removeItem('otpNotice');
+                const wait = Number(registration.retry_after_seconds) || 60;
+                sessionStorage.setItem('otpCooldownUntil', String(Date.now() + wait * 1000));
+                showToast('Account created. Check your email for the verification code.');
                 navigateTo('otp');
+                return;
             }
+
+            // Email verification is disabled: log the user in immediately!
+            let token = registration.access_token;
+            if (!token) {
+                const autoFormData = new URLSearchParams();
+                autoFormData.append('username', email);
+                autoFormData.append('password', password);
+                const autoRes = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: autoFormData,
+                });
+                if (autoRes.ok) {
+                    const autoData = await autoRes.json();
+                    token = autoData.access_token;
+                }
+            }
+
+            if (token) {
+                state.token = token;
+                const tokenPayload = JSON.parse(atob(token.split('.')[1]));
+                state.role = tokenPayload.role || role;
+                state.email = email;
+
+                localStorage.setItem('token', state.token);
+                localStorage.setItem('role', state.role);
+                localStorage.setItem('email', state.email);
+
+                showToast('Welcome to RecruitAI! Account created.');
+                if (state.role === 'candidate') {
+                    try {
+                        const profile = await apiCall('/candidates/profile');
+                        if (profile && profile.id) {
+                            state.candidateProfileId = profile.id;
+                            localStorage.setItem('candidateProfileId', profile.id);
+                        }
+                    } catch (_) {}
+                }
+                navigateTo(state.role === 'candidate' ? 'candidate-dashboard' : 'recruiter-dashboard');
+                return;
+            }
+
+            showToast('Account created! Please sign in.');
+            switchAuthTab('login');
+            document.getElementById('auth-email').value = email;
             return;
         }
 
@@ -612,23 +649,7 @@ async function handleAuth(e) {
             let errData;
             try { errData = await res.json(); } catch(_) { errData = {}; }
             const msg = errData.detail || 'Invalid credentials';
-            // If the server says the user needs to verify their email, show resend option
-            const needsVerify = msg.toLowerCase().includes('verify');
-            if (needsVerify) {
-                sessionStorage.setItem('otpEmail', email);
-                errorDiv.className = 'form-error';
-                errorDiv.innerHTML = `${msg}<br><a href="#" id="go-verify-otp" style="color:var(--primary); font-weight:600;">Verify OTP &rarr;</a>`;
-                const verifyLink = document.getElementById('go-verify-otp');
-                if (verifyLink) {
-                    verifyLink.addEventListener('click', (event) => {
-                        event.preventDefault();
-                        navigateTo('otp');
-                    });
-                }
-            } else {
-                throw new Error(msg);
-            }
-            return;
+            throw new Error(msg);
         }
 
         const data = await res.json();

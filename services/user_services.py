@@ -130,6 +130,10 @@ def save_user(user_data, db):
     if not EMAIL_VERIFICATION_ENABLED:
         user.is_verified = True
         db.commit()
+        token = create_access_token({
+            "sub": user.email,
+            "role": user.role
+        })
         return {
             "id": user.id,
             "email": user.email,
@@ -137,6 +141,8 @@ def save_user(user_data, db):
             "detail": "Account created successfully.",
             "verification_email_sent": False,
             "verified": True,
+            "access_token": token,
+            "token_type": "bearer",
         }
 
     issued = _issue_otp(user, db)
@@ -257,7 +263,12 @@ def login_user(login_data, db):
             detail="Invalid email or password"
         )
 
-    # Email MUST be verified
+    # When email verification is disabled, ensure existing user is marked verified
+    if not EMAIL_VERIFICATION_ENABLED and not getattr(user, "is_verified", False):
+        user.is_verified = True
+        db.commit()
+
+    # Email MUST be verified only when email verification is turned on
     if EMAIL_VERIFICATION_ENABLED:
 
         if not getattr(user, "is_verified", False):

@@ -32,6 +32,8 @@ class UserResponse(BaseModel):
     verification_email_sent: bool | None = None
     verified: bool | None = None
     retry_after_seconds: int | None = None
+    access_token: str | None = None
+    token_type: str | None = None
 
     class Config:
 
