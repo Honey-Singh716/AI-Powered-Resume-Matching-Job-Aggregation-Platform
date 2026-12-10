@@ -24,6 +24,38 @@ const state = {
 
 let isLoginMode = true;
 
+function handleLandingIntroMessage(event) {
+    const overlay = document.getElementById('landing-intro-overlay');
+    const frame = overlay && overlay.querySelector('iframe');
+    if (event.origin !== window.location.origin || !frame ||
+        event.source !== frame.contentWindow || !event.data ||
+        event.data.type !== 'recruitai-intro-complete') {
+        return;
+    }
+
+    overlay.classList.add('is-exiting');
+    window.setTimeout(() => overlay.remove(), 500);
+}
+
+function showLandingIntro() {
+    if (state.currentView !== 'landing' || document.getElementById('landing-intro-overlay')) {
+        return;
+    }
+
+    const overlay = document.createElement('div');
+    overlay.id = 'landing-intro-overlay';
+    overlay.className = 'landing-intro-overlay';
+
+    const frame = document.createElement('iframe');
+    frame.src = `/recruitai-intro.html?embed=1&run=${Date.now()}`;
+    frame.title = 'RecruitAI animated introduction';
+    frame.allow = 'autoplay';
+    overlay.appendChild(frame);
+    document.body.appendChild(overlay);
+}
+
+window.addEventListener('message', handleLandingIntroMessage);
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
     // Determine initial route
@@ -151,6 +183,11 @@ function navigateTo(viewId, pushHash = true) {
     if ((viewId === 'login' || viewId === 'otp') && state.token) {
         navigateTo(state.role === 'candidate' ? 'candidate-dashboard' : 'recruiter-dashboard');
         return;
+    }
+
+    if (viewId !== 'landing') {
+        const introOverlay = document.getElementById('landing-intro-overlay');
+        if (introOverlay) introOverlay.remove();
     }
 
     state.currentView = viewId;
@@ -1119,6 +1156,12 @@ function updateShowcaseWithResume(data, fileName) {
 
 // --- Landing Page ---
 function initLandingPage() {
+    const introSeen = sessionStorage.getItem('recruitaiIntroSeen');
+    if (!introSeen) {
+        sessionStorage.setItem('recruitaiIntroSeen', 'true');
+        showLandingIntro();
+    }
+
     const zone = document.getElementById('landing-upload-zone');
     if (zone) {
         zone.addEventListener('dragover', (e) => {

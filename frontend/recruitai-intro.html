@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RecruitAI intro</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#14251d;background:#f6f8f2;transition:background .7s,color .7s}
+body{background-image:radial-gradient(ellipse at 90% 10%,#dcefe0,transparent 55%),radial-gradient(ellipse at 5% 90%,#e3f1e4,transparent 50%)}
+body.dark{background-image:none;background:#17402f;color:#fff}
+#stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px;text-align:center}
+h1{font-size:clamp(30px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05;max-width:16ch;animation:in .6s both}
+.box{width:min(440px,100%);display:grid;gap:10px;text-align:left;color:#14251d}
+.card{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 14px 34px #14251d26;display:flex;justify-content:space-between;align-items:center;gap:10px;animation:in .6s var(--d,0s) both}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip,.tag{background:#d9efdf;color:#14251d;border-radius:30px;padding:6px 14px;font-weight:800;animation:pop .45s var(--d,0s) both}
+.type{overflow:hidden;white-space:nowrap;width:0;animation:type 1s var(--d) steps(20) forwards}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#17402f var(--p,0%),#dfe9e0 0);margin:auto}
+.ring b{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:48px}
+.track{position:relative;display:flex;justify-content:space-between;width:min(440px,100%);font-weight:800}
+.track:before{content:"";position:absolute;left:6px;right:6px;top:-18px;height:6px;border-radius:6px;background:#17402f33}
+.track i{position:absolute;top:-26px;width:22px;height:22px;border-radius:50%;background:#17402f;animation:move 2.4s .4s both}
+small{opacity:.6;font-size:12px}
+button{position:fixed;bottom:18px;right:18px;border:0;border-radius:30px;padding:10px 20px;font:800 14px inherit;font-family:inherit;background:#14251d;color:#fff;cursor:pointer}
+#snd{right:auto;left:18px}
+h1 em{display:block;font:italic 400 1.08em 'Playfair Display',serif;color:#2f6b4f}
+body.dark h1 em{color:#a9d3b8}
+.logo{display:flex;align-items:center;gap:.28em;font-size:clamp(40px,10vw,96px);font-weight:800;letter-spacing:-.04em;animation:slam .5s both}
+.logo svg{width:1.1em;height:1.1em;padding:.22em;border-radius:.28em;background:#fff;fill:none;stroke:#17402f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stage{perspective:900px}
+#stage.s{animation:wipe .45s cubic-bezier(.7,0,.2,1),beat .5s .45s 3}
+@keyframes wipe{from{clip-path:circle(0 at 50% 50%);transform:scale(1.15)}to{clip-path:circle(120% at 50% 50%)}}
+@keyframes beat{12%{scale:1.025}}
+.box .card:nth-child(odd){animation:flipL .6s var(--d,0s) cubic-bezier(.2,1.4,.4,1) both}
+.box .card:nth-child(even){animation:flipR .6s var(--d,0s) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes flipL{from{opacity:0;transform:translateX(-60vw) rotateY(70deg)}}
+@keyframes flipR{from{opacity:0;transform:translateX(60vw) rotateY(-70deg)}}
+.logo svg{animation:spinin .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes spinin{from{transform:rotate(-360deg) scale(0)}}
+.spark{position:fixed;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#5fbf86;pointer-events:none}
+.float{position:fixed;white-space:nowrap;color:#a9d3b8;font:italic 22px 'Playfair Display',serif;z-index:-1;pointer-events:none}
+button{z-index:10}
+#stage.go{animation:zoomgo .9s ease-in forwards}
+@keyframes zoomgo{to{transform:scale(3);opacity:0;filter:blur(12px)}}
+#land{position:fixed;inset:0;z-index:5;overflow:auto;background:#f6f8f2;color:#14251d;text-align:center;animation:reveal 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes reveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(140% at 50% 50%)}}
+#land nav{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;font-weight:800}
+#land nav span:last-child{background:#17402f;color:#fff;border-radius:30px;padding:8px 18px;font-size:13px}
+#land h1{margin:9vh auto 28px;animation-delay:.4s}
+#land .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;max-width:920px;margin:auto;padding:0 20px 80px}
+body::before{content:"";position:fixed;inset:-60px;z-index:-2;pointer-events:none;background:radial-gradient(#5fbf8655 1.5px,transparent 2px) 0 0/30px 30px;animation:grid 6s linear infinite}
+body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 20% 30%,#5fbf8650,transparent 28%),radial-gradient(circle at 80% 70%,#a9d3b855,transparent 30%),radial-gradient(circle at 70% 15%,#e8c97a30,transparent 22%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes grid{to{transform:translate(30px,-30px)}}
+@keyframes glow{to{transform:translate(8%,-6%) rotate(12deg)}}
+.deco{position:fixed;z-index:-1;pointer-events:none;border:2px solid #5fbf86;border-radius:12px;opacity:.28;width:64px;height:80px;background:linear-gradient(#5fbf86 0 0) 12px 18px/38px 4px no-repeat,linear-gradient(#5fbf86 0 0) 12px 32px/38px 4px no-repeat,linear-gradient(#5fbf86 0 0) 12px 46px/24px 4px no-repeat;animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -28px;rotate:10deg}}
+@keyframes slam{from{opacity:0;transform:scale(3);filter:blur(14px)}}
+@keyframes in{from{opacity:0;transform:translateY(36px)}}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-12deg)}}
+@keyframes type{to{width:20ch}}
+@keyframes move{from{left:0}50%{left:calc(50% - 11px)}to{left:calc(100% - 22px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-60vh) rotate(-18deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<div id="stage"></div>
+<button id="snd">Sound on</button>
+<script>
+const NAME="RecruitAI";
+const stage=document.getElementById("stage");
+[[6,12,-14],[86,18,12],[10,72,10],[82,68,-10],[46,86,6]].forEach(([x,y,a],i)=>{   // background mein tairte resume
+  const d=document.createElement("i");d.className="deco";
+  d.style.cssText=`left:${x}%;top:${y}%;transform:rotate(${a}deg) scale(${i%2?.8:1.1});animation-delay:-${i}s`;
+  document.body.append(d);
+});
+const card=(a,b,d)=>`<div class="card" style="--d:${d}s"><span>${a}</span>${b}</div>`;
+const tag=(t,d)=>`<span class="tag" style="--d:${d}s">${t}</span>`;
+const sample="<small>Sample data</small>";
+const logo=`<div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg>${NAME}</div>`;
+const chips=(a,d)=>`<div class="chips">${a.map((s,i)=>tag(s,d+i*.15)).join("")}</div>`;
+const scenes=[ // har scene 2 second = 1 drum bar
+[2000,1,`${logo}<p style="font-weight:800">AI-Powered Career Platform</p>`],
+[2000,0,`<h1>Upload Resume</h1><div class="box">${card("<b>Resume.pdf</b>",tag("Uploaded",.5),0)}</div>${chips(["Python","React","FastAPI","Docker"],.7)}`],
+[2000,0,`<h1>Semantic Analysis<em>Precision Match</em></h1><div class="box"><div class="card" style="justify-content:center"><div class="ring"><b data-n="92">0%</b></div></div></div>${sample}`],
+[3000,0,`<h1>Recommended Jobs</h1><div class="box">${[["Full Stack Engineer","Nova Labs, Remote",92],["Backend Developer","BlueLeaf Tech, Bengaluru",86],["Data Scientist","Orbit Analytics, Pune",78]].map(([j,c,n],i)=>card(`<b>${j}</b><br><small>${c}</small>`,`<span class="tag" data-n="${n}">0%</span>`,i*.35)).join("")}</div><small>Demo jobs</small>`],
+[2000,0,`<h1>See your Skill Gap</h1>${chips(["✓ Python","✓ React","✓ TypeScript","✗ Kubernetes","✗ AWS"],.2)}<div class="box">${card("Add cloud certifications to improve your match",tag("AI tip",1.2),.9)}</div>${sample}`],
+[2000,0,`<h1>Your Career<em>Dashboard</em></h1><div class="box">${card("<b>Full Stack Engineer</b>",tag("Applied",.5),0)}</div><div class="track" style="margin-top:24px"><i style="animation-duration:1.3s;animation-delay:.3s"></i><span>Applied</span><span>Interview</span><span>Offer</span></div>${sample}`],
+[2000,0,`<h1>Recruiters<em>post and find talent</em></h1><div class="box">${card("<b>Software Engineer</b>",tag("Posted",.4),0)}${card("Candidate A",tag("92% match",.8),.4)}${card("Candidate B",tag("81% match",1.1),.7)}</div>${sample}`],
+[3000,1,`${logo}<h1>Find the Right Jobs<em>with Your Resume</em></h1>`]
+];
+let timers=[],ac,count,bus,nbuf;
+function tone(f,t,len,v,type="sine",to=f){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(bus);o.start(t);o.stop(t+len);
+}
+function noise(t,len,v,freq){
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  n.buffer=nbuf;f.type="highpass";f.frequency.value=freq;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  n.connect(f).connect(g).connect(bus);n.start(t);n.stop(t+len);
+}
+const kick=t=>{tone(170,t,.3,1.4,"sine",45);noise(t,.012,.6,3000)}, snare=t=>{[0,.011,.022].forEach(d=>noise(t+d,.05,.6,1800));noise(t+.03,.16,.5,2500);tone(200,t,.1,.5,"triangle")},
+  crash=t=>noise(t,1.1,.28,6000), brass=(t,c,len)=>c.forEach(f=>{tone(f,t,len,.06,"sawtooth");tone(f*2,t,len*.6,.03,"square")});
+function music(){
+  if(!ac)return;
+  if(bus)bus.disconnect();
+  const comp=ac.createDynamicsCompressor(),vol=ac.createGain();vol.gain.value=1.25;comp.connect(vol).connect(ac.destination);
+  bus=ac.createGain();bus.gain.value=.8;bus.connect(comp);
+  nbuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);nbuf.getChannelData(0).forEach((_,i,x)=>x[i]=Math.random()*2-1);
+  const t0=ac.currentTime+.05, chords=[[220,262,330],[175,220,262],[262,330,392],[196,247,294],[220,262,330],[196,247,294],[175,220,262],[262,330,392]];
+  chords.slice(0,8).forEach((c,bar)=>{
+    const t=t0+bar*2;if(t>=t0+14)return;
+    crash(t);brass(t,c,.7);brass(t+.75,c,.3);
+    [0,.5,.75,1,1.5].forEach(x=>kick(t+x));
+    [.5,1.5].forEach(x=>snare(t+x));
+    for(let x=0;x<2;x+=.25){noise(t+x,.04,.15,8000);tone(c[0]/4,t+x,.2,.3,"triangle")}
+  });
+  chords.slice(0,7).forEach((c,bar)=>[0,1,2,1,2,0,2,1].forEach((n,k)=>{   // crisp marimba melody
+    const t=t0+bar*2+k*.25,f=c[n]*(k%3?2:4);tone(f,t,.22,.22);tone(f*4,t,.05,.08);
+  }));
+  for(let bar=1;bar<8;bar++){          // har scene change par alag awaaz
+    const t=t0+[0,2,4,6,9,11,13,15][bar];
+    tone(300,t-.25,.25,.25,"sine",2400);                          // swoosh up
+    if(bar%2)[1568,2093].forEach((f,k)=>tone(f,t+.5+k*.08,.35,.2));  // ding
+    else tone(900,t+.5,.09,.4,"square",300);                      // pop
+  }
+  for(let i=0;i<8;i++)tone(220-i*14,t0+14+i*.125,.2,.7,"sine",60);   // tom roll
+  kick(t0+15);crash(t0+15);brass(t0+15,[262,330,392,523],2.8);tone(65,t0+15,2.8,.6);   // final hit
+}
+const SFX={   // har hilne wali cheez ka sound, animation shuru hote hi
+  slam:t=>{tone(140,t,.6,.9,"sine",35);noise(t,.25,.4,900)},
+  spinin:t=>[0,1,2,3,4,5].forEach(i=>tone(500+i*220,t+i*.07,.08,.18,"triangle")),
+  flipL:t=>{noise(t,.18,.35,1200);tone(300,t+.18,.1,.3,"sine",150)},
+  flipR:t=>{noise(t,.18,.35,2200);tone(380,t+.18,.1,.3,"sine",190)},
+  drop:t=>tone(900,t,.4,.25,"sine",200),
+  pop:t=>tone(500,t,.09,.35,"sine",1400),
+  in:t=>noise(t,.2,.18,3500),
+  move:t=>{tone(350,t,1.3,.15,"triangle",1400);[0,.65,1.3].forEach((d,i)=>tone(1047+i*262,t+d,.25,.25))},
+  wipe:t=>noise(t,.35,.25,1800),
+  reveal:t=>{noise(t,.8,.2,2500);tone(250,t,.8,.2,"sine",1000)}
+};
+document.addEventListener("animationstart",e=>{if(ac&&bus)SFX[e.animationName]?.(ac.currentTime)});
+const sparkle=()=>{if(ac&&bus)[2637,3136,3520,4186].forEach((f,i)=>tone(f,ac.currentTime+i*.03,.18,.07))};
+function typewrite(){   // heading type hoti hai, har akshar par "tik"
+  let k=0;
+  stage.querySelectorAll("h1").forEach(el=>{
+    [el,...el.querySelectorAll("em")].flatMap(p=>[...p.childNodes].filter(n=>n.nodeType===3)).forEach(node=>{
+      const spans=[...node.textContent].map(c=>{const s=document.createElement("span");s.textContent=c;s.style.opacity=0;return s});
+      node.replaceWith(...spans);
+      spans.forEach(s=>timers.push(setTimeout(()=>{
+        s.style.opacity=1;
+        if(ac&&s.textContent.trim()){const t=ac.currentTime;noise(t,.025,.7,2500+Math.random()*2000);tone(1500,t,.015,.2,"square")}
+      },80+k++*32)));
+    });
+  });
+}
+function show(i){
+  const [,dark,html]=scenes[i];
+  document.body.className=dark?"dark":"";stage.innerHTML=html;
+  stage.className="";void stage.offsetWidth;stage.className="s";
+  for(let k=0;k<22;k++){
+    const p=document.createElement("i");p.className="spark";stage.append(p);
+    const a=k/22*6.28,d=200+Math.random()*350;
+    p.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,opacity:0}],{duration:900,easing:"ease-out",fill:"both"});
+  }
+  typewrite();sparkle();
+  stage.querySelectorAll("[data-n]").forEach((el,k)=>{   // counting + tick sound
+    const end=+el.dataset.n;
+    for(let s=1;s<=16;s++)timers.push(setTimeout(()=>{
+      const v=Math.round(end*s/16);el.textContent=v+"%";
+      if(el.parentNode.className==="ring")el.parentNode.style.setProperty("--p",v+"%");
+      if(ac){const t=ac.currentTime;tone(900+s*70,t,.035,.25,"square");if(s===16)tone(2093,t+.03,.4,.3)}
+    },300+k*350+s*50));
+  });
+}
+const LANDING_URL="";   // asli landing page ka link, jaise "/home"
+function floatWords(){
+  ["Upload Resume","Semantic Analysis","Precision Match","Skill Gap","Direct Apply","Vector Embeddings","Cosine Similarity","ATS Parsing","Context Over Keywords","Candidate-First Privacy"].forEach((w,i)=>{
+    const e=document.createElement("span");e.className="float";e.textContent=w;stage.append(e);
+    timers.push(setTimeout(()=>{if(ac&&bus)tone([784,880,1047,1319,1568][i%5],ac.currentTime,.5,.12,"triangle")},i*90+300));
+    e.style.left=(i%2?58:5)+Math.random()*12+"%";e.style.top=5+Math.floor(i/2)*19+(i%2)*5+"%";
+    e.animate([{opacity:0,transform:"translateY(60px)"},{opacity:.55,offset:.35},{opacity:.35,transform:"translateY(-40px)"}],{duration:3500,delay:i*90,fill:"both"});
+  });
+}
+function toLanding(){
+  stage.className="go";
+  if(ac){const t=ac.currentTime;tone(200,t,.8,.3,"sine",1800);[1047,1319,1568].forEach((f,i)=>tone(f,t+.8+i*.08,1.2,.2))}
+  timers.push(setTimeout(()=>{
+    if(window.parent!==window){
+      window.parent.postMessage({type:"recruitai-intro-complete"},window.location.origin);
+      return;
+    }
+    if(LANDING_URL){location.href=LANDING_URL;return}
+    const l=document.createElement("div");l.id="land";
+    l.innerHTML=`<nav><span>${NAME}</span><span>Get Started</span></nav><h1>How It Works<em>From Resume to Opportunity</em></h1><div class="grid">${["Upload Resume","Semantic Analysis","Precision Match","Skill Gap & Apply"].map((s,i)=>card(`<b>${s}</b>`,"",.6+i*.15)).join("")}</div>`;
+    document.body.append(l);
+  },700));
+}
+function play(){
+  document.getElementById("land")?.remove();
+  timers.forEach(clearTimeout);clearInterval(count);timers=[];music();
+  let t=0;scenes.forEach((s,i)=>{timers.push(setTimeout(()=>show(i),t));t+=s[0]});
+  timers.push(setTimeout(floatWords,t-2950),setTimeout(toLanding,t+300));
+}
+document.getElementById("snd").onclick=e=>{ac=ac||new AudioContext();ac.resume();e.target.hidden=true;play()};
+play();
+</script></body></html>
